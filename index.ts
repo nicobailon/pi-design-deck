@@ -1,18 +1,18 @@
 import { Type } from "typebox";
-import { Text } from "@mariozechner/pi-tui";
-import type { ExtensionAPI } from "@mariozechner/pi-coding-agent";
+import { Text } from "@earendil-works/pi-tui";
+import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import * as path from "node:path";
 import * as os from "node:os";
 import * as fs from "node:fs";
 import { randomUUID } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
-import { loadSettings } from "./settings.js";
-import { getDefaultSnapshotDir, startDeckServer, type DeckServerHandle, type ModelInfo } from "./deck-server.js";
-import { deriveDeckStatusFromFolderName, isDeckOption, validateDeckConfig, validateSavedDeck, type SavedDeckData, type SavedDeckStatus } from "./deck-schema.js";
-import { buildGenerateMoreResult, buildRegenerateResult } from "./generate-prompts.js";
-import { generateWithModel } from "./model-runner.js";
-import { buildStandaloneDeckHtml } from "./export-html.js";
+import { loadSettings } from "./settings.ts";
+import { getDefaultSnapshotDir, startDeckServer, type DeckServerHandle, type ModelInfo } from "./deck-server.ts";
+import { deriveDeckStatusFromFolderName, isDeckOption, validateDeckConfig, validateSavedDeck, type SavedDeckData, type SavedDeckStatus } from "./deck-schema.ts";
+import { buildGenerateMoreResult, buildRegenerateResult } from "./generate-prompts.ts";
+import { generateWithModel } from "./model-runner.ts";
+import { buildStandaloneDeckHtml } from "./export-html.ts";
 
 interface GlimpseWindow {
 	on(event: "closed", handler: () => void): void;
